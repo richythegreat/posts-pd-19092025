@@ -1,5 +1,17 @@
 const btn = document.getElementById("submit-btn");
-const content = document.getElementById("content");
+
+function getPost(){
+return fetch('jsonplaceholder.typicode.com/posts')
+    .then(response => response.json())
+    .then(json => {
+      return json.movies;
+    })
+    })
+    .catch(error => {
+      console.error(error);
+    });
+};
+
 
 const createMarkup = function createMarkup(data) {
   const markup = 
@@ -21,6 +33,15 @@ function joinHtml(items) {
   return joinedHtml
 }
 
+function joinHtml(items) {
+  let joinedHtml = "";
+  Object.keys(items).forEach(key => {
+    joinedHtml += items[key];
+  });
+  return joinedHtml
+}
+
+const content = document.getElementById("content");
 // Create the markup with the data values in the right place.
 const items = defineLists();// Our helper function to join the HTML strings
 const rawHtml = joinHtml(items);// We are only interacting once directly with the DOM
